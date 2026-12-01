@@ -2,11 +2,13 @@ import sys
 import uuid
 import time
 from pathlib import Path
-import streamlit as st
-from apps.agents.banking_agent import get_banking_response
+
 
 BASE_DIR = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(BASE_DIR))
+
+import streamlit as st
+from apps.agents.banking_agent import get_banking_response
 
 # ## PAGE CONFIG
 
