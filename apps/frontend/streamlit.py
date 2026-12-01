@@ -4,7 +4,7 @@ import uuid
 import time
 from pathlib import Path
 
-# Project root
+# PROJECT ROOT
 BASE_DIR = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(BASE_DIR))
 
@@ -24,17 +24,16 @@ from apps.agents.banking_agent import get_banking_response
 st.markdown("""
 <style>
 
-    /* Main background */
+    /* MAIN APPLICATION */
     .stApp {
-        background-color: #0B1120;
-        color: #F8FAFC;
+        background-color: #0B1120 !important;
+        color: #F8FAFC !important;
     }
 
     [data-testid="stHeader"] {
-        background-color: #0B1120;
+        background-color: #0B1120 !important;
     }
 
-    /* Main content */
     .block-container {
         padding-top: 2rem;
         padding-bottom: 2rem;
@@ -45,13 +44,13 @@ st.markdown("""
         font-weight: 700;
     }
 
-    p, label, .stMarkdown {
+    p, label {
         color: #D1D5DB;
     }
 
-    /* Sidebar */
+    /* SIDEBAR */
     [data-testid="stSidebar"] {
-        background-color: #111827;
+        background-color: #111827 !important;
     }
 
     [data-testid="stSidebar"] * {
@@ -59,22 +58,21 @@ st.markdown("""
     }
 
     [data-testid="stSidebar"] [data-testid="stButton"] button {
-        background-color: #2563EB;
-        color: white;
+        background-color: #2563EB !important;
+        color: #FFFFFF !important;
         border: none;
         border-radius: 10px;
     }
 
     [data-testid="stSidebar"] [data-testid="stButton"] button:hover {
-        background-color: #1D4ED8;
-        color: white;
+        background-color: #1D4ED8 !important;
     }
 
-    /* Suggestion buttons */
+    /* SUGGESTION BUTTONS */
     div[data-testid="stButton"] > button {
-        background-color: #172033;
-        color: #E5E7EB;
-        border: 1px solid #334155;
+        background-color: #172033 !important;
+        color: #E5E7EB !important;
+        border: 1px solid #334155 !important;
         border-radius: 10px;
         padding: 12px;
         min-height: 48px;
@@ -82,89 +80,97 @@ st.markdown("""
     }
 
     div[data-testid="stButton"] > button:hover {
-        background-color: #24334D;
-        color: #FFFFFF;
-        border-color: #3B82F6;
+        background-color: #24334D !important;
+        color: #FFFFFF !important;
+        border-color: #3B82F6 !important;
     }
 
-    /* Information cards */
+    /* INFORMATION CARDS */
     [data-testid="stAlert"] {
-        background-color: #172033;
-        border: 1px solid #334155;
-        border-radius: 12px;
-        color: #E5E7EB;
+        background: #172033 !important;
+        border: 1px solid #334155 !important;
+        border-radius: 12px !important;
+        color: #F1F5F9 !important;
     }
 
-    /* Chat messages */
+    [data-testid="stAlert"] > div {
+        background: transparent !important;
+    }
+
+    [data-testid="stAlert"] p,
+    [data-testid="stAlert"] span,
+    [data-testid="stAlert"] strong {
+        color: #F1F5F9 !important;
+        -webkit-text-fill-color: #F1F5F9 !important;
+    }
+
+    /* CHAT MESSAGES */
     [data-testid="stChatMessage"] {
-        background-color: #172033;
-        border: 1px solid #263449;
+        background-color: #172033 !important;
+        border: 1px solid #263449 !important;
         border-radius: 12px;
         padding: 15px;
         margin-bottom: 12px;
     }
 
-    /* Chat input */
-    [data-testid="stChatInput"] {
-        background-color: #172033;
-        border: 1px solid #334155;
-        border-radius: 12px;
-    }
-
-    [data-testid="stChatInput"] textarea {
-        color: #FFFFFF !important;
-    }
-
-    /* Divider */
-    hr {
-        border-color: #334155;
-    }
-
-    /* Captions */
-    .stCaption {
-        color: #94A3B8 !important;
-    }
-
-    
-
-    /* FIX: Chat input background and typing text */
+    /* CHAT INPUT OUTER CONTAINER */
     [data-testid="stChatInput"] {
         background-color: #172033 !important;
         border: 1px solid #475569 !important;
         border-radius: 12px !important;
+        overflow: hidden !important;
     }
 
-    [data-testid="stChatInput"] textarea,
-    [data-testid="stChatInput"] input {
+    /* CHAT INPUT INNER CONTAINERS */
+    [data-testid="stChatInput"] form,
+    [data-testid="stChatInput"] > div,
+    [data-testid="stChatInput"] > div > div,
+    [data-testid="stChatInput"] [data-baseweb="textarea"],
+    [data-testid="stChatInput"] [data-baseweb="textarea"] > div {
+        background-color: #172033 !important;
+        border-color: #475569 !important;
+    }
+
+    /* CHAT INPUT TYPING TEXT */
+    [data-testid="stChatInput"] textarea {
         background-color: #172033 !important;
         color: #FFFFFF !important;
         -webkit-text-fill-color: #FFFFFF !important;
         caret-color: #FFFFFF !important;
+        border: none !important;
     }
 
+    /* CHAT INPUT PLACEHOLDER */
     [data-testid="stChatInput"] textarea::placeholder {
         color: #94A3B8 !important;
         -webkit-text-fill-color: #94A3B8 !important;
         opacity: 1 !important;
     }
 
-    /* FIX: Information cards */
-    [data-testid="stAlert"] {
-        background-color: #172033 !important;
-        border: 1px solid #334155 !important;
-        border-radius: 12px !important;
-    }
-
-    [data-testid="stAlert"] p,
-    [data-testid="stAlert"] div,
-    [data-testid="stAlert"] span {
-        color: #F1F5F9 !important;
-        -webkit-text-fill-color: #F1F5F9 !important;
-    }
-
-    /* FIX: Card headings and descriptions */
-    [data-testid="stAlert"] strong {
+    /* CHAT SEND BUTTON */
+    [data-testid="stChatInput"] button {
+        background-color: transparent !important;
         color: #FFFFFF !important;
+        border: none !important;
+    }
+
+    /* BOTTOM CHAT AREA */
+    [data-testid="stBottom"] {
+        background-color: #0B1120 !important;
+    }
+
+    [data-testid="stBottom"] > div {
+        background-color: #0B1120 !important;
+    }
+
+    /* DIVIDERS */
+    hr {
+        border-color: #334155 !important;
+    }
+
+    /* CAPTIONS */
+    .stCaption {
+        color: #94A3B8 !important;
     }
 
 </style>
@@ -216,7 +222,6 @@ with st.sidebar:
     st.divider()
 
     st.caption("🔒 Never share your PIN, OTP, CVV or password.")
-
     st.caption("© 2026 Banking AI Assistant")
 
 
@@ -274,6 +279,7 @@ if not st.session_state.messages:
     ]
 
     for index, question in enumerate(suggestions):
+
         if st.button(
             question,
             key=f"suggestion_{index}",
@@ -287,6 +293,7 @@ if not st.session_state.messages:
 for message in st.session_state.messages:
 
     with st.chat_message(message["role"]):
+
         st.markdown(message["content"])
 
         if "response_time" in message:
@@ -331,9 +338,7 @@ if user_input:
                     "your request. Please try again."
                 )
 
-            end_time = time.perf_counter()
-
-            response_time = end_time - start_time
+            response_time = time.perf_counter() - start_time
 
         st.markdown(response)
 
