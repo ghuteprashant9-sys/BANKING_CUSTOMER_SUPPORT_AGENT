@@ -9,6 +9,7 @@ BASE_DIR = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(BASE_DIR))
 
 import streamlit as st
+st.write("DEPLOYMENT CHECK: VERSION 2")
 
 # PAGE CONFIG
 st.set_page_config(
