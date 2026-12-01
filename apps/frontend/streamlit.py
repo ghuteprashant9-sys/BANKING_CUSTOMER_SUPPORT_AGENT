@@ -173,6 +173,32 @@ st.markdown("""
         color: #94A3B8 !important;
     }
 
+    /* Improve retrieved PDF text readability */
+[data-testid="stChatMessage"] {
+    color: #F8FAFC !important;
+}
+
+[data-testid="stChatMessage"] p,
+[data-testid="stChatMessage"] li,
+[data-testid="stChatMessage"] span,
+[data-testid="stChatMessage"] div {
+    color: #F8FAFC !important;
+}
+
+/* Improve headings and bold text */
+[data-testid="stChatMessage"] h1,
+[data-testid="stChatMessage"] h2,
+[data-testid="stChatMessage"] h3,
+[data-testid="stChatMessage"] strong {
+    color: #FFFFFF !important;
+}
+
+/* Improve bullet points and paragraphs */
+[data-testid="stChatMessage"] ul,
+[data-testid="stChatMessage"] ol {
+    color: #F8FAFC !important;
+}
+
 </style>
 """, unsafe_allow_html=True)
 
