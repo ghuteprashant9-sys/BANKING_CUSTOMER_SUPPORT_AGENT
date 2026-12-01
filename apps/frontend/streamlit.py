@@ -125,6 +125,48 @@ st.markdown("""
         color: #94A3B8 !important;
     }
 
+    
+
+    /* FIX: Chat input background and typing text */
+    [data-testid="stChatInput"] {
+        background-color: #172033 !important;
+        border: 1px solid #475569 !important;
+        border-radius: 12px !important;
+    }
+
+    [data-testid="stChatInput"] textarea,
+    [data-testid="stChatInput"] input {
+        background-color: #172033 !important;
+        color: #FFFFFF !important;
+        -webkit-text-fill-color: #FFFFFF !important;
+        caret-color: #FFFFFF !important;
+    }
+
+    [data-testid="stChatInput"] textarea::placeholder {
+        color: #94A3B8 !important;
+        -webkit-text-fill-color: #94A3B8 !important;
+        opacity: 1 !important;
+    }
+
+    /* FIX: Information cards */
+    [data-testid="stAlert"] {
+        background-color: #172033 !important;
+        border: 1px solid #334155 !important;
+        border-radius: 12px !important;
+    }
+
+    [data-testid="stAlert"] p,
+    [data-testid="stAlert"] div,
+    [data-testid="stAlert"] span {
+        color: #F1F5F9 !important;
+        -webkit-text-fill-color: #F1F5F9 !important;
+    }
+
+    /* FIX: Card headings and descriptions */
+    [data-testid="stAlert"] strong {
+        color: #FFFFFF !important;
+    }
+
 </style>
 """, unsafe_allow_html=True)
 
