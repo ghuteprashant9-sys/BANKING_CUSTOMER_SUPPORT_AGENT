@@ -44,14 +44,23 @@ if missing_values:
         f"Missing database configuration: {', '.join(missing_values)}"
     )
 
+# NORMALIZE DATABASE HOST
+db_host = str(config["DB_HOST"]).strip().lower()
+
+# SSL CONFIGURATION
+if db_host in ("localhost", "127.0.0.1"):
+    db_query = {"sslmode": "disable"}
+else:
+    db_query = {"sslmode": "require"}
+
 DATABASE_URL = URL.create(
     drivername="postgresql+psycopg2",
     username=config["DB_USER"],
     password=config["DB_PASSWORD"],
-    host=config["DB_HOST"],
+    host=db_host,
     port=int(config["DB_PORT"]),
     database=config["DB_NAME"],
-    query={"sslmode": "require"}
+    query=db_query
 )
 
 engine = create_engine(DATABASE_URL)
