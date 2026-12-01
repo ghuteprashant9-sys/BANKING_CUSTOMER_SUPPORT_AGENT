@@ -54,10 +54,10 @@ data/faiss_index/
 *.sqlite
 *.sqlite3
 
-# Private or sensitive documents
-# Review and supply this PDF manually; do not upload unless confirmed safe.
-data/banking_faqs/*.pdf
-*.pdf
+# Keep banking FAQ PDFs in GitHub
+!data/
+!data/banking_faqs/
+!data/banking_faqs/*.pdf
 
 # Jupyter and backup artifacts
 testing/
