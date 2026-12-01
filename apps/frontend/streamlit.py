@@ -9,7 +9,6 @@ BASE_DIR = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(BASE_DIR))
 
 import streamlit as st
-st.write("DEPLOYMENT CHECK: VERSION 2")
 from dotenv import load_dotenv
 
 # PAGE CONFIG
@@ -18,7 +17,7 @@ st.set_page_config(
     page_icon="🏦",
     layout="wide"
 )
-
+st.write("DEPLOYMENT CHECK: VERSION 2")
 from apps.agents.banking_agent import get_banking_response
 
 
