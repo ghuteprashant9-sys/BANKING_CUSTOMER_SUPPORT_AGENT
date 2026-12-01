@@ -10,6 +10,7 @@ sys.path.insert(0, str(BASE_DIR))
 
 import streamlit as st
 st.write("DEPLOYMENT CHECK: VERSION 2")
+from dotenv import load_dotenv
 
 # PAGE CONFIG
 st.set_page_config(
