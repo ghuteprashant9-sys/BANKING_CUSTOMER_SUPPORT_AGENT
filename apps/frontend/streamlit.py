@@ -23,7 +23,6 @@ from apps.agents.banking_agent import get_banking_response
 # CUSTOM CSS
 st.markdown("""
 <style>
-
     /* MAIN APPLICATION */
     .stApp {
         background-color: #0B1120 !important;
@@ -111,9 +110,24 @@ st.markdown("""
         border-radius: 12px;
         padding: 15px;
         margin-bottom: 12px;
+        color: #F8FAFC !important;
     }
 
-    /* CHAT INPUT OUTER CONTAINER */
+    [data-testid="stChatMessage"] p,
+    [data-testid="stChatMessage"] li,
+    [data-testid="stChatMessage"] span,
+    [data-testid="stChatMessage"] div {
+        color: #F8FAFC !important;
+    }
+
+    [data-testid="stChatMessage"] h1,
+    [data-testid="stChatMessage"] h2,
+    [data-testid="stChatMessage"] h3,
+    [data-testid="stChatMessage"] strong {
+        color: #FFFFFF !important;
+    }
+
+    /* CHAT INPUT */
     [data-testid="stChatInput"] {
         background-color: #172033 !important;
         border: 1px solid #475569 !important;
@@ -121,7 +135,6 @@ st.markdown("""
         overflow: hidden !important;
     }
 
-    /* CHAT INPUT INNER CONTAINERS */
     [data-testid="stChatInput"] form,
     [data-testid="stChatInput"] > div,
     [data-testid="stChatInput"] > div > div,
@@ -131,7 +144,6 @@ st.markdown("""
         border-color: #475569 !important;
     }
 
-    /* CHAT INPUT TYPING TEXT */
     [data-testid="stChatInput"] textarea {
         background-color: #172033 !important;
         color: #FFFFFF !important;
@@ -140,14 +152,12 @@ st.markdown("""
         border: none !important;
     }
 
-    /* CHAT INPUT PLACEHOLDER */
     [data-testid="stChatInput"] textarea::placeholder {
         color: #94A3B8 !important;
         -webkit-text-fill-color: #94A3B8 !important;
         opacity: 1 !important;
     }
 
-    /* CHAT SEND BUTTON */
     [data-testid="stChatInput"] button {
         background-color: transparent !important;
         color: #FFFFFF !important;
@@ -155,10 +165,7 @@ st.markdown("""
     }
 
     /* BOTTOM CHAT AREA */
-    [data-testid="stBottom"] {
-        background-color: #0B1120 !important;
-    }
-
+    [data-testid="stBottom"],
     [data-testid="stBottom"] > div {
         background-color: #0B1120 !important;
     }
@@ -172,33 +179,6 @@ st.markdown("""
     .stCaption {
         color: #94A3B8 !important;
     }
-
-    /* Improve retrieved PDF text readability */
-[data-testid="stChatMessage"] {
-    color: #F8FAFC !important;
-}
-
-[data-testid="stChatMessage"] p,
-[data-testid="stChatMessage"] li,
-[data-testid="stChatMessage"] span,
-[data-testid="stChatMessage"] div {
-    color: #F8FAFC !important;
-}
-
-/* Improve headings and bold text */
-[data-testid="stChatMessage"] h1,
-[data-testid="stChatMessage"] h2,
-[data-testid="stChatMessage"] h3,
-[data-testid="stChatMessage"] strong {
-    color: #FFFFFF !important;
-}
-
-/* Improve bullet points and paragraphs */
-[data-testid="stChatMessage"] ul,
-[data-testid="stChatMessage"] ol {
-    color: #F8FAFC !important;
-}
-
 </style>
 """, unsafe_allow_html=True)
 
@@ -230,7 +210,6 @@ with st.sidebar:
     st.divider()
 
     st.subheader("Conversation")
-
     st.write("Start a fresh conversation whenever you need.")
 
     if st.button("➕ New Chat", use_container_width=True):
@@ -268,7 +247,6 @@ if not st.session_state.messages:
     )
 
     st.divider()
-
     st.subheader("What can I help you with today?")
 
     col1, col2 = st.columns(2)
@@ -358,18 +336,19 @@ if user_input:
                     session_id=st.session_state.thread_id
                 )
 
-           # except Exception:
-               # response = (
-                #    "Sorry, something went wrong while processing "
-                 #   "your request. Please try again."
-                #)
-            except Exception as e:
-             st.error(f"Error: {str(e)}")
-            st.exception(e)
+                response_time = time.perf_counter() - start_time
 
-            response = "Sorry, something went wrong while processing your request."
+            except Exception as error:
+                st.error("Something went wrong while processing your request.")
 
-            response_time = time.perf_counter() - start_time
+                print(f"Banking chatbot error: {error}")
+
+                response = (
+                    "Sorry, something went wrong while "
+                    "processing your request."
+                )
+
+                response_time = time.perf_counter() - start_time
 
         st.markdown(response)
 
