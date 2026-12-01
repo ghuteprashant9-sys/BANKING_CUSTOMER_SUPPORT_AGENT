@@ -358,11 +358,16 @@ if user_input:
                     session_id=st.session_state.thread_id
                 )
 
-            except Exception:
-                response = (
-                    "Sorry, something went wrong while processing "
-                    "your request. Please try again."
-                )
+           # except Exception:
+               # response = (
+                #    "Sorry, something went wrong while processing "
+                 #   "your request. Please try again."
+                #)
+            except Exception as e:
+             st.error(f"Error: {str(e)}")
+            st.exception(e)
+
+            response = "Sorry, something went wrong while processing your request."
 
             response_time = time.perf_counter() - start_time
 
